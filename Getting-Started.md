@@ -1,4 +1,12 @@
-# Basic Usage
+# Getting Started
+
+## Installation
+
+To install the latest from NuGet, search for `chargify` and install or run `Install-Package chargify` from the NuGet Package Manager Console.
+
+![NuGet Package Install](http://i.imgur.com/xA4DARm.jpg)
+
+## Basic Usage
 
 To interact with the Chargify API, simply construct the ChargifyConnect client object.
 
@@ -27,6 +35,8 @@ try {
 ````
 
 ## Super Common Accessor Strategies
+
+If you are going to use the API wrapper in any big useful capacity, you'll likely want one of the following strategies so that you don't continually need to construct the object. Pick one and prosper.
 
 ````c#
 // C#6 Expression-bodied Member
