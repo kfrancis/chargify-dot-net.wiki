@@ -2,3 +2,4 @@
 
 * [[Getting Started]]
 * [[Subscriptions]]
+* [[Components]]
