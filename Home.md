@@ -1,2 +1,4 @@
-Welcome to the chargify-dot-net wiki!
+# Contents
+
+* [[Getting Started]]
 
