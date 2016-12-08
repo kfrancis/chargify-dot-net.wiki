@@ -15,10 +15,26 @@
 The new `SubscriptionCreateOptions` allows you to create subscriptions using every possibly input, rather than rely on an ever growing list of overrides that are hard to maintain.
 
 ````c#
+// Most common example: new customer, new card
+var options = new SubscriptionCreateOptions() {
+    CustomerAttributes = newCustomerAttributes,
+    CreditCardAttributes = paymentInfo,
+    ProductHandle = product.Handle
+};
+
+// Use an existing customer
 var options = new SubscriptionCreateOptions() {
     CustomerID = exampleCustomer.ChargifyID,
     CreditCardAttributes = paymentInfo,
     ProductHandle = product.Handle
+};
+
+// Complex, import with components
+var options = new SubscriptionCreateOptions() {
+    CustomerAttributes = customerImportedAttributes,
+    PaymentProfileAttributes = paymentProfileImportAttributes,
+    ProductHandle = product.Handle,
+    Components = new List<ComponentDetails>{ new ComponentDetails { ComponentID = 123, Enabled = true }, new ComponentDetails { ComponentID = 234, AllocatedQuantity = 5}}
 };
 
 var newSubscription = client.CreateSubscription(options);
